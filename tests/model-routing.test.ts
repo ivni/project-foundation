@@ -247,6 +247,26 @@ test.each([
     effort: { name: "high" },
     required_level: 3,
   });
+  const shortlist = {
+    action: "choose",
+    role: "build",
+    profile: configured,
+    available: all,
+    suitable: [
+      { id: "strong", effort: "high" },
+      { id: "fast", effort: "high" },
+    ],
+  };
+  await writeFile(request, JSON.stringify(shortlist));
+  const choice = Bun.spawnSync([process.execPath, helper, request]);
+  expect(choice.exitCode).toBe(0);
+  expect(JSON.parse(choice.stdout.toString())).toMatchObject({
+    candidate: { id: "strong" },
+    effort: { name: "high" },
+    eligible_pairs: 2,
+  });
+  await writeFile(request, JSON.stringify({ ...shortlist, role: "review" }));
+  expect(Bun.spawnSync([process.execPath, helper, request]).exitCode).toBe(1);
   await writeFile(
     request,
     JSON.stringify({ action: "record", ratings_path: join(root, "ratings.json") }),

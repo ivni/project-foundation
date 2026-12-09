@@ -7,6 +7,20 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-09
+
+### Changed
+
+- **Breaking:** the 18 commands keep their names and use outcome-based instructions. If your
+  project requires a particular document set, review report format or HTML lesson, specify that
+  deliverable in the project or task. Existing project acceptance criteria still apply.
+- `clean-project` deletes spent agent artifacts directly, including superseded screenshots from
+  ongoing work. Ask for an audit to preview candidates. Disposable output needs no backup.
+- Delivery modes and review providers share their core instructions. A subphase can span a context
+  change, and independent review and required QA still cover the final substantive changes.
+- Native model modes can reuse context and overlap independent work. The optional catalog selector
+  accepts a shortlist without task scores, alongside the existing schema-2 selection interface.
+
 ## [3.13.3] - 2026-11-25
 
 ### Changed
@@ -722,7 +736,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Canonical path handling for managed-link migrations on macOS and Windows.
 
-[Unreleased]: https://github.com/ivni/project-foundation/compare/v3.13.3...HEAD
+[Unreleased]: https://github.com/ivni/project-foundation/compare/v4.0.0...HEAD
+[4.0.0]: https://github.com/ivni/project-foundation/compare/v3.13.3...v4.0.0
 [3.13.3]: https://github.com/ivni/project-foundation/compare/v3.13.2...v3.13.3
 [3.13.2]: https://github.com/ivni/project-foundation/compare/v3.13.1...v3.13.2
 [3.13.1]: https://github.com/ivni/project-foundation/compare/v3.13.0...v3.13.1

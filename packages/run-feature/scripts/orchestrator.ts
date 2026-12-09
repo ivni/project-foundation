@@ -323,7 +323,14 @@ async function completion(
     const finding = object(raw);
     if (finding.disposition === "deferred") {
       const deferral = object(finding.deferral);
-      if (deferral.outside_blocking_areas !== true || deferral.readback_verified !== true)
+      // Older ledgers recorded permission as a predeclared nonblocking area.
+      const permitted =
+        deferral.accepted_under === undefined
+          ? deferral.outside_blocking_areas === true
+          : typeof deferral.accepted_under === "string" &&
+            deferral.accepted_under.trim().length > 0 &&
+            deferral.outside_blocking_areas !== false;
+      if (!permitted || deferral.readback_verified !== true)
         throw new Error("Deferral is not verified and permitted");
       string(deferral.reason);
       const ref = string(deferral.record_ref);

@@ -105,10 +105,10 @@ recorded in [compatibility](compatibility.md#feature-orchestration-acceptance). 
 must still follow current primary sources and actual runtime preflight when executed.
 
 `run-phase` uses an instruction-driven lifecycle and the canonical `shared/phase-workflow.md`, copied
-into both phase skills. It delegates implementation to `run-subphase` and verifies actual Git,
+into the phase payloads that use it. It delegates implementation to `run-subphase` and verifies actual Git,
 slice/checklist and review evidence before advancement. It does not reuse the feature-only helpers
-or ship a CLI process supervisor. The review-continuation block is generated for all three loops
-from `shared/orchestration-review-continuation.md`; standalone bounded stops remain unchanged.
+or ship a CLI process supervisor. All providers share `shared/review-loop.md`. Common outcome and delivery principles are
+inlined from `shared/working-principles.md` and `shared/delivery.md` by `sync:shared`.
 The orchestration payload matrix in `packages/cli/test/feature-skills.test.ts` also covers phase
 install/update/removal while preserving the independent subphase executor.
 
@@ -153,13 +153,8 @@ install/update/removal while preserving the independent subphase executor.
 
 ## Native model variants
 
-`shared/model-routing.ts` validates schema-2 role catalogs and task assessments, intersects approved
-model/effort pairs with observed host capabilities, enforces the highest complexity/uncertainty/risk
-floor for both capability and effort, then orders adequate pairs by relative cost and latency.
-The helper is read-only: it does not grade models, maintain history, discover capabilities, grant
-consent, launch agents or certify the parent's task/estimate judgments.
-`shared/model-workflow.md` owns the native role-job lifecycle; each variant bundles generated copies
-and uses the checkout lease under its own mode and `.models.json` checkpoint. The main chat remains
-the orchestrator. It consumes the existing executor completion contract while delegating product
-edits and retaining verification, review and closeout. Existing orchestrator helpers are not used
-for partial role jobs. Schema-1 profiles must be explicitly reconfigured, not assigned invented costs.
+The main chat judges which model/effort pairs are suitable. The optional schema-2 catalog helper
+intersects that shortlist with the approved role and actual host availability and orders the result
+by cost and latency. Its legacy numeric `select` interface remains available for existing callers.
+The shared model reference describes the `choose` request and recovery state. Both native variants
+use the checkout-wide lease. Only independent review uses a provider CLI.

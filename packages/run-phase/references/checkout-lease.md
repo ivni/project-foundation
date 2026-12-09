@@ -40,7 +40,7 @@ Keep the lease while any worker, command, review or task mutation remains active
 subphases/stages. Before `release`, persist the appropriate completed, interrupted, cancelled or
 awaiting-input status, stop and await any owned executor and its descendants, and reconcile effects.
 Release only the exact matching run/mode/sidecar. The helper rejects release when the sidecar is
-missing, malformed, has a different run ID or an unknown status, or reports an active owner. A crash
+missing, malformed, has a different run ID or an unknown status, or reports an active owner or pending model jobs. A crash
 before sidecar creation therefore needs the verified incomplete-reservation recovery below. A later
 resume acquires a new lease, then repeats legacy/owner reconciliation before work. If process/session
 state cannot be established, preserve the lease and report the exact blocker.

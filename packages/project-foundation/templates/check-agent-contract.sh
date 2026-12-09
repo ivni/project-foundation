@@ -5,7 +5,7 @@
 # local verification entry point, so it runs locally and in CI from the same place.
 set -euo pipefail
 
-# Paths and limits. Override per project; raising a limit is a deviation that needs an ADR.
+# Paths and limits. Set these to the conventions of the project using this check.
 # AGENT_CONTRACT_POINTERS lists every harness file that must import the contract, separated by
 # spaces. Set it to the empty string to declare that this project has no harness file — leaving a
 # pointer out of the list is how one stops being checked without anyone deciding that it should be.

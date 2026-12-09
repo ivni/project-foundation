@@ -416,7 +416,7 @@ contract. Its existing CLI path is allowed; this feature adds no new reviewer CL
 [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), plus the current
 application's actual tool schema (checked 2026-11-12). Documentation is not authentication evidence.
 
-Local validation covers task-demand floors, explicit effort selection, cost/latency ordering,
+Local validation covers shortlist selection, legacy task-demand floors, cost/latency ordering,
 exact runtime/effort availability, fallback boundaries and isolated installer lifecycle tests. These do not prove
 live model availability, billing, cancellation or complete real feature/phase execution on every
 host. A new host/runtime must pass the workflow's capability and review preflight before edits.

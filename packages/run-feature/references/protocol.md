@@ -88,23 +88,11 @@ the actual forge read and inspect the real content; the helper is not an authent
 
 ## Fresh worker packet
 
-Provide: delegation authorized by the current user-started `run-feature`; pinned `schema: 1`, feature/
-repository/issue/base/checkout, `run_id`, `attempt_id`, selected `stage_id`, exact stage and review skill
-paths, sidecar/feature-record paths, result destination, existing review/checkpoint pointers, narrower
-user/repository constraints and explicit fallback approvals. Include the original user invocation as
-the source and feature/repository scope of Codex review authority, and the actual preflight command,
-environment, outcome and limits. Do not describe the packet itself as a host permission grant.
-Include an answer if one was verified.
-Include the absolute watchdog reference/helper paths and failure/recovery pointers for telemetry
-and correction, including native workers. Supervise while awaiting, not just after worker exit.
-Do not copy earlier implementation conversation, stage lists, full logs or suspected reviewer findings.
-The worker loads prior findings from the actual ledger and gives neutral task context to the reviewer.
-
-Read `run-feature-stage` and execute exactly this stage. Recovery of an existing committed-awaiting-
-issue checkpoint consumes the worker's stage; publish only missing operations with marker/SHA lookup
-and verified readback. No duplicate commit, implementation, upload or comment. Standalone stage
-invocation keeps its one-stage stop. An orchestrated executor returns to the parent after one stage
-or a bounded review stop; the parent decides continuation, never the child skipping to another stage.
+Give the worker the reserved identity, skill and record paths, actual scoped constraints and any
+recovery pointers. Include enough information to use the review adapter with the original user's
+authority. The worker executes one stage, writes its result at the supplied path and returns to
+the parent. The [command supervisor](watchdog.md) supplies operation receipts and cancellation.
+A committed stage awaiting publication is still that same stage.
 
 ## Result and evidence
 
@@ -133,12 +121,15 @@ Persist a JSON result before returning its short path/summary:
 Checks evidence: `{tree, passed: true, commands: [...], log: projectRelativePath}`. Review evidence:
 `{tree, verdict: "CLEAN", run_id, passes, ledger: projectRelativePath}`. `tree` is the staged tree from
 `git write-tree` after all authored changes are staged; it must equal the resulting commit tree.
-Stage only agreed paths. Capture check/review applicability before commit; staging is not proof that
+The review evidence's `verdict` is the terminal disposition after validation. Keep the actual
+reviewer envelope, including any pass-level `FINDINGS`, and list permitted deferrals in the ledger
+and user-facing outcome. Stage only agreed paths. Capture check/review applicability before commit; staging is not proof that
 checks or review happened. Save actual command logs and reviewer envelopes referenced by the ledger
 until completion is independently verified, then apply the feature workflow's cleanup rules.
 For a deferred finding, preserve its fingerprint and attach `deferral` with
-`outside_blocking_areas: true`, a concrete `reason`, `record_ref` and `readback_verified: true` after
-actual verification. For a local register also attach the exact relevant `entry` text, including
+`accepted_under` naming the applicable project policy or user decision, a concrete `reason`,
+`record_ref` and `readback_verified: true` after
+actual verification. Existing ledgers using `outside_blocking_areas: true` remain readable. For a local register also attach the exact relevant `entry` text, including
 its fingerprint: that entry must occur in both the stage commit and current register. Unrelated
 register additions do not invalidate recovery; inspect consequential entry changes. Issue/register
 URLs retain comment/note fragments and require the parent's actual readback. An impermissible or unrecorded deferral

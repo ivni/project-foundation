@@ -1,7 +1,7 @@
 interface:
   display_name: "Find Blind Spots"
-  short_description: "Find and route consequential unknowns"
-  default_prompt: "Use $find-blind-spots to identify, classify, and route the highest-impact unknowns in this feature brief."
+  short_description: "Surface assumptions that change the decision"
+  default_prompt: "Use $find-blind-spots to surface consequential assumptions and suggest how to resolve them."
 
 policy:
   allow_implicit_invocation: true

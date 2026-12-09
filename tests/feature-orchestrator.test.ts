@@ -719,7 +719,7 @@ test("verified deferral evidence retains exact issue-comment anchors", async () 
         blocking: true,
         disposition: "deferred",
         deferral: {
-          outside_blocking_areas: true,
+          accepted_under: "Project release policy permits this bounded deferral",
           reason: "outside declared areas",
           readback_verified: true,
           record_ref: `${f.record.issue_url}#issuecomment-123`,

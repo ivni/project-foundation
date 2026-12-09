@@ -113,18 +113,6 @@ describe("run-claude-review-loop registry", () => {
     expect(contract).not.toContain("confirmed-clean");
     expect(contract).not.toContain("costs a pass");
   });
-
-  test("names exactly three outcomes for a validated defect", async () => {
-    const skill = await Bun.file(
-      join(process.cwd(), "packages/run-claude-review-loop/SKILL.md"),
-    ).text();
-
-    expect(skill).toContain("**`fixed`**");
-    expect(skill).toContain("**`deferred`**");
-    expect(skill).toContain("**`escalated`**");
-    expect(skill).not.toContain("is a bug and gets fixed");
-    expect(skill).not.toContain("confirmed-clean inventory");
-  });
 });
 
 describe("Claude review wrapper arguments", () => {

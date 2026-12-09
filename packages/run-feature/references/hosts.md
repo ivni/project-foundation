@@ -59,6 +59,6 @@ durable evidence is retained. Retries use fresh attempts and never overwrite old
 
 The process supervisor samples watchdog assessments at the configured interval and checks recorded
 stop requests every 250 ms. It retains the owner until process-tree cleanup finishes. The parent
-still uses bounded tool/terminal waits to inspect assessments and decide correction/replacement;
+uses completion signals or bounded waits and inspects assessments when progress is in doubt;
 sampling alone does not diagnose a loop, send messages or claim stage completion. A watchdog
 replacement request is honored automatically by the owning supervisor without a second signal.

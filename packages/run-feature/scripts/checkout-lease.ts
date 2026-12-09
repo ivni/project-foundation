@@ -169,6 +169,11 @@ export async function checkoutLease(request: LeaseRequest): Promise<Lease> {
     if (state && typeof state === "object" && !Array.isArray(state)) {
       const record = state as Record<string, unknown>;
       if (record.run_id !== lease.run_id) throw new Error("Checkout lease state identity mismatch");
+      if (
+        record.active_jobs !== undefined &&
+        (!Array.isArray(record.active_jobs) || record.active_jobs.length > 0)
+      )
+        throw new Error("Cannot release checkout lease with pending or malformed active jobs");
       if (record.active || ["active", "running", "dispatching"].includes(String(record.status)))
         throw new Error("Cannot release checkout lease while state has an active owner");
       if (

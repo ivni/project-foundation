@@ -27,7 +27,7 @@ Claude agent owns all finding validation, edits, tests, and loop decisions.
 
 ## Use the wrapper when native proof is incomplete
 
-Ask before changing mechanisms, then launch:
+Use the authorized Claude wrapper when the native route lacks the required controls:
 
 ```text
 bun <skill-root>/scripts/run-claude-review.ts --cwd <repository> --context-file <temporary-context> --pass <1-10>

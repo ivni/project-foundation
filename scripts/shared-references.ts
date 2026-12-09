@@ -1,3 +1,5 @@
+import { SKILL_IDS } from "../packages/cli/src/skills.ts";
+
 /**
  * A skill payload must stay self-contained, because a user can install one skill without the
  * others. Shared normative text therefore ships as a copy inside every payload that needs it, and
@@ -9,13 +11,7 @@ export interface SharedReference {
   copies: string[];
 }
 
-/**
- * Some shared normative text has to stay inside a skill's own SKILL.md rather than move behind a link:
- * the sections below are the ones agents were measured violating, and a rule read only when a reference
- * is opened is weaker than one read with the skill. So these blocks are generated in place, delimited by
- * markers, and `verify:skills` fails when a copy drifts. That is what stops a rule added to two of three
- * loops from passing CI in silence.
- */
+/** Inline contracts keep standalone installations usable without cross-package reads. */
 export interface SharedBlock {
   source: string;
   marker: string;
@@ -54,33 +50,7 @@ export const RESIDUE_IDENTICAL_GROUPS: readonly (readonly string[])[] = [
  * which text is allowed to differ by host.
  */
 export const HOST_REGIONS: Record<string, readonly string[]> = {
-  "packages/run-claude-review-loop/SKILL.md": [
-    "intro",
-    "skill-id",
-    "technical-recovery",
-    "adapter",
-    "context-file",
-    "launch-step",
-    "report-runtime",
-  ],
-  "packages/run-codex-review-loop/SKILL.md": [
-    "intro",
-    "skill-id",
-    "technical-recovery",
-    "adapter",
-    "context-file",
-    "launch-step",
-    "report-runtime",
-  ],
-  "packages/run-qwen-review-loop/SKILL.md": [
-    "intro",
-    "skill-id",
-    "technical-recovery",
-    "adapter",
-    "context-file",
-    "launch-step",
-    "report-runtime",
-  ],
+  ...Object.fromEntries(REVIEW_LOOP_SKILLS.map((file) => [file, ["intro"]])),
   "packages/run-claude-review-loop/references/reviewer-contract.md": [
     "title",
     "inspection-boundary",
@@ -97,23 +67,25 @@ export const RESIDUE_IDENTICAL_SKILLS = REVIEW_LOOP_SKILLS;
 
 export const SHARED_BLOCKS: SharedBlock[] = [
   {
-    source: "shared/orchestration-review-continuation.md",
-    marker: "orchestration-continuation",
-    copies: REVIEW_LOOP_SKILLS,
-  },
-  { source: "shared/review-scope.md", marker: "review-scope", copies: REVIEW_LOOP_SKILLS },
-  {
-    source: "shared/blocking-declaration.md",
-    marker: "blocking-declaration",
-    copies: REVIEW_LOOP_SKILLS,
+    source: "shared/working-principles.md",
+    marker: "working-principles",
+    copies: SKILL_IDS.map((id) => `packages/${id}/SKILL.md`),
   },
   {
-    source: "shared/finding-classification.md",
-    marker: "finding-classification",
-    copies: REVIEW_LOOP_SKILLS,
+    source: "shared/delivery.md",
+    marker: "delivery",
+    copies: [
+      "run-feature",
+      "run-feature-stage",
+      "run-feature-direct",
+      "run-feature-models",
+      "run-phase",
+      "run-subphase",
+      "run-phase-direct",
+      "run-phase-models",
+    ].map((id) => `packages/${id}/SKILL.md`),
   },
-  { source: "shared/root-cause-fix.md", marker: "root-cause-fix", copies: REVIEW_LOOP_SKILLS },
-  { source: "shared/stop-honestly.md", marker: "stop-honestly", copies: REVIEW_LOOP_SKILLS },
+  { source: "shared/review-loop.md", marker: "review-loop", copies: REVIEW_LOOP_SKILLS },
   {
     source: "shared/reviewer-contract-intro.md",
     marker: "reviewer-contract-intro",
@@ -160,6 +132,8 @@ export const SHARED_REFERENCES: SharedReference[] = [
   {
     source: "shared/ui-verification.md",
     copies: [
+      "packages/run-feature-direct/references/ui-verification.md",
+      "packages/run-phase-direct/references/ui-verification.md",
       "packages/project-foundation/references/ui-verification.md",
       "packages/run-discovery-interview/references/ui-verification.md",
       "packages/plan-feature/references/ui-verification.md",
@@ -205,6 +179,7 @@ export const SHARED_REFERENCES: SharedReference[] = [
   {
     source: "shared/feature-workflow.md",
     copies: [
+      "packages/run-feature-direct/references/feature-workflow.md",
       "packages/plan-feature/references/feature-workflow.md",
       "packages/run-feature-stage/references/feature-workflow.md",
       "packages/run-feature/references/feature-workflow.md",
@@ -231,6 +206,7 @@ export const SHARED_REFERENCES: SharedReference[] = [
   {
     source: "shared/phase-workflow.md",
     copies: [
+      "packages/run-phase-direct/references/phase-workflow.md",
       "packages/run-phase/references/phase-workflow.md",
       "packages/run-phase-models/references/phase-workflow.md",
       "packages/run-subphase/references/phase-workflow.md",

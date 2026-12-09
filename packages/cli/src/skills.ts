@@ -6,11 +6,11 @@ export interface SkillDefinition {
 export const SKILLS = {
   "project-foundation": {
     label: "Project Foundation",
-    summary: "Product contract, technical synthesis, and project artifacts",
+    summary: "Project intent, engineering decisions and ways to verify work",
   },
   "find-blind-spots": {
     label: "Find Blind Spots",
-    summary: "Read-only classification and routing of unknowns",
+    summary: "Find assumptions that could change a decision",
   },
   "run-discovery-interview": {
     label: "Discovery Interview",
@@ -70,7 +70,7 @@ export const SKILLS = {
   },
   "clean-project": {
     label: "Clean Project",
-    summary: "Remove obsolete completed-work materials and temporary project files",
+    summary: "Delete accumulated project artifacts, unused images and obsolete tests",
   },
   teach: {
     label: "Teach",

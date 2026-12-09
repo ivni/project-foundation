@@ -95,6 +95,19 @@ test("separate helper processes cannot claim the same checkout", async () => {
   expect(modes).toContain(owner.mode);
 });
 
+test("model-mode release waits for every reserved job including read-only critics", async () => {
+  const cwd = await fixture();
+  const req = request(cwd, "run-phase-models");
+  await checkoutLease(req);
+  const state = { run_id: req.run_id, status: "interrupted", active: null };
+  for (const jobs of [[{ role: "review", handle: "critic" }], [{ handle: null }], {}]) {
+    await writeFile(join(cwd, req.state_path), JSON.stringify({ ...state, active_jobs: jobs }));
+    await expect(checkoutLease({ ...req, action: "release" })).rejects.toThrow("active jobs");
+  }
+  await writeFile(join(cwd, req.state_path), JSON.stringify({ ...state, active_jobs: [] }));
+  await checkoutLease({ ...req, action: "release" });
+});
+
 test("an active owner cannot release, and a partial reservation never expires", async () => {
   const cwd = await fixture();
   const req = request(cwd, "run-feature-direct");

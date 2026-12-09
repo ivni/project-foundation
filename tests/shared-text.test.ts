@@ -48,19 +48,13 @@ describe("shared normative text", () => {
     }
   }
 
-  test("every review loop carries every shared block", () => {
-    const loops = [
-      "packages/run-claude-review-loop/SKILL.md",
-      "packages/run-codex-review-loop/SKILL.md",
-      "packages/run-qwen-review-loop/SKILL.md",
-    ];
-    const skillBlocks = SHARED_BLOCKS.filter((block) =>
-      block.copies.some((copy) => copy.endsWith("SKILL.md")),
+  test("each standalone skill receives the principles and each review provider receives the same review contract", () => {
+    const destinations = (marker: string) =>
+      SHARED_BLOCKS.find((block) => block.marker === marker)?.copies;
+    expect(destinations("working-principles")?.toSorted()).toEqual(
+      SKILL_IDS.map((id) => `packages/${id}/SKILL.md`).sort(),
     );
-    expect(skillBlocks.length).toBeGreaterThan(0);
-    for (const block of skillBlocks) {
-      expect([...block.copies].sort()).toEqual([...loops].sort());
-    }
+    expect(destinations("review-loop")?.toSorted()).toEqual([...RESIDUE_IDENTICAL_SKILLS].sort());
   });
 
   test("no host-independent text survives outside a shared block or a host region", async () => {

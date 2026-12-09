@@ -1,7 +1,7 @@
 interface:
   display_name: "Clean Project"
-  short_description: "Clean obsolete files and unnecessary tests"
-  default_prompt: "Use $clean-project to remove obsolete completed-work materials, temporary files, and unnecessary tests, preserving useful protection and explaining residual risks."
+  short_description: "Delete accumulated agent artifacts and obsolete tests"
+  default_prompt: "Use $clean-project to delete spent project artifacts and obsolete tests, starting with the largest accumulations. Report what was removed and the space reclaimed."
 
 policy:
   allow_implicit_invocation: true

@@ -189,36 +189,37 @@ function exclusion(value: unknown): Exclusion {
   if (v.effort !== undefined) result.effort = string(v.effort);
   return result;
 }
-export function select(
+interface Pair {
+  id: string;
+  effort: string;
+}
+
+function pair(value: unknown): Pair {
+  const v = object(value);
+  keys(v, ["id", "effort"]);
+  return { id: string(v.id), effort: string(v.effort) };
+}
+
+function rankPairs(
   approved: Profile,
-  job: Task,
+  jobRole: Role,
   available: Available[],
-  excluded: Exclusion[] = [],
-): Selection {
+  suitable: (candidate: Candidate, effort: Effort) => boolean,
+) {
   const p = profile(approved);
-  const task = assess(job);
-  const required = requiredLevel(task);
   const observed = available.map(availability);
   if (new Set(observed.map((c) => c.id)).size !== observed.length)
     throw new Error("Duplicate observed candidate");
-  const skip = excluded.map(exclusion);
   const pairs: { candidate: Candidate; effort: Effort; order: number }[] = [];
-  for (const [order, id] of p.roles[task.role].entries()) {
+  for (const [order, id] of p.roles[jobRole].entries()) {
     const c = p.candidates.find((entry) => entry.id === id) as Candidate;
     const live = observed.find((entry) => entry.id === id && identity(entry) === identity(c));
-    if (!live || c.capability < required) continue;
+    if (!live) continue;
     for (const e of c.efforts) {
-      if (
-        e.level < required ||
-        !live.efforts.includes(e.name) ||
-        skip.some((x) => x.id === id && (x.effort === undefined || x.effort === e.name))
-      )
-        continue;
+      if (!live.efforts.includes(e.name) || !suitable(c, e)) continue;
       pairs.push({ candidate: c, effort: e, order });
     }
   }
-  if (!pairs.length)
-    throw new Error(`No approved available model/effort meets ${task.role} level ${required}`);
   pairs.sort(
     (a, b) =>
       a.effort.cost - b.effort.cost ||
@@ -226,9 +227,54 @@ export function select(
       a.effort.level - b.effort.level ||
       a.order - b.order,
   );
-  const best = pairs[0] as (typeof pairs)[number];
+  return pairs;
+}
+
+/** The caller judges suitability. The catalog and live host constrain the choices it can make. */
+export function choose(
+  approved: Profile,
+  jobRole: Role,
+  shortlist: Pair[],
+  available: Available[],
+) {
+  const suitable = shortlist.map(pair);
+  const pairs = rankPairs(approved, role(jobRole), available, (c, e) =>
+    suitable.some((item) => item.id === c.id && item.effort === e.name),
+  );
+  const best = pairs[0];
+  if (!best) throw new Error("No suitable approved model/effort is available for this role");
   return {
-    profile_sha256: profileDigest(p),
+    profile_sha256: profileDigest(approved),
+    candidate: best.candidate,
+    effort: best.effort,
+    eligible_pairs: pairs.length,
+  };
+}
+
+// Preserve schema-2 requests made by earlier clients and interrupted runs.
+export function select(
+  approved: Profile,
+  job: Task,
+  available: Available[],
+  excluded: Exclusion[] = [],
+): Selection {
+  const task = assess(job);
+  const required = requiredLevel(task);
+  const skip = excluded.map(exclusion);
+  const pairs = rankPairs(
+    approved,
+    task.role,
+    available,
+    (c, e) =>
+      c.capability >= required &&
+      e.level >= required &&
+      !skip.some((x) => x.id === c.id && (x.effort === undefined || x.effort === e.name)),
+  );
+  const best = pairs[0];
+  if (!best)
+    throw new Error(`No approved available model/effort meets ${task.role} level ${required}`);
+  return {
+    profile_sha256: profileDigest(approved),
     task,
     required_level: required,
     candidate: best.candidate,
@@ -247,6 +293,16 @@ if (import.meta.main) {
       keys(request, ["action", "profile"]);
       const p = profile(request.profile);
       result = { profile: p, profile_sha256: profileDigest(p) };
+    } else if (request.action === "choose") {
+      keys(request, ["action", "profile", "role", "suitable", "available"]);
+      if (!Array.isArray(request.suitable) || !Array.isArray(request.available))
+        throw new Error("Expected suitable pairs and observed candidates");
+      result = choose(
+        profile(request.profile),
+        role(request.role),
+        request.suitable.map(pair),
+        request.available.map(availability),
+      );
     } else if (request.action === "select") {
       keys(request, ["action", "profile", "task", "available", "excluded"]);
       if (

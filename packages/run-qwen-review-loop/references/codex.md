@@ -2,12 +2,6 @@
 
 Use this adapter only when Codex is the primary implementing agent.
 
-## Invocation containment
-
-`agents/openai.yaml` sets `policy.allow_implicit_invocation: false`. The skill should therefore be
-offered for explicit selection but not selected automatically. The restrictive `SKILL.md`
-description remains a second semantic boundary.
-
 ## Launch the reviewer
 
 Do not use a Codex subagent as the reviewer. Launch the actual Qwen Code CLI through the shared Bun

@@ -5,8 +5,7 @@ spawn/wait/cancel/close surfaces differently. Do not assume a CLI tool name on D
 
 In Desktop, use `collaboration.spawn_agent` with `fork_turns: "none"` and the complete minimal packet;
 omit model/effort overrides so the executor retains the user's current defaults. Record the returned
-canonical handle with the helper's `bind`. Use bounded `wait_agent` calls and inspect progress with
-the [watchdog protocol](watchdog.md) between waits. Deliver a persisted corrective instruction through
+canonical handle with the helper's `bind`. Wait for completion. Use the [watchdog protocol](watchdog.md) to diagnose a stalled worker. Deliver a persisted corrective instruction through
 the actual messaging tool when needed; an interrupt alone does not prove command termination.
 Wait for its final notification; progress
 or an idle list alone is not a structured stage result. Save and inspect the worker's persisted result.
