@@ -7,6 +7,14 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [4.0.1] - 2026-12-17
+
+### Changed
+
+- Review loops distinguish task defects from unrelated discoveries. A missed requirement or
+  regression still needs attention at any severity. Optional suggestions and other low-severity
+  findings alone no longer prolong a completed review.
+
 ## [4.0.0] - 2026-12-09
 
 ### Changed
@@ -736,7 +744,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Canonical path handling for managed-link migrations on macOS and Windows.
 
-[Unreleased]: https://github.com/ivni/project-foundation/compare/v4.0.0...HEAD
+[Unreleased]: https://github.com/ivni/project-foundation/compare/v4.0.1...HEAD
+[4.0.1]: https://github.com/ivni/project-foundation/compare/v4.0.0...v4.0.1
 [4.0.0]: https://github.com/ivni/project-foundation/compare/v3.13.3...v4.0.0
 [3.13.3]: https://github.com/ivni/project-foundation/compare/v3.13.2...v3.13.3
 [3.13.2]: https://github.com/ivni/project-foundation/compare/v3.13.1...v3.13.2
