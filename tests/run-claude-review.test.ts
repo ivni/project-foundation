@@ -116,6 +116,17 @@ describe("run-claude-review-loop registry", () => {
 });
 
 describe("Claude review wrapper arguments", () => {
+  test("passes the packaged review schema using Claude Code's default dialect", async () => {
+    const { schemaFile } = parseArguments(["--context-file", "context.md", "--pass", "1"]);
+    const schema = await Bun.file(schemaFile).json();
+    const args = buildClaudeArguments(JSON.stringify(schema));
+    const sent = JSON.parse(args[args.indexOf("--json-schema") + 1] ?? "");
+
+    // Claude Code rejects the draft 2020-12 meta-schema before starting the review.
+    expect(sent).not.toHaveProperty("$schema");
+    expect(sent).toEqual(schema);
+  });
+
   test("pins the Opus alias and xhigh and excludes shell access", () => {
     const args = buildClaudeArguments('{"type":"object"}');
     expect(args).toContain("opus");

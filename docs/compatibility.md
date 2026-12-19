@@ -114,6 +114,11 @@ remain outside the model tool allowlist even in safe mode, so a whole-process gu
 requires verified harmless hooks or OS-level isolation. The wrapper runs a plain-text profile probe,
 then requires non-empty Opus model usage from the JSON review result.
 
+The wrapper passes the review schema to
+[`--json-schema`](https://code.claude.com/docs/en/cli-reference) without a `$schema` declaration.
+On 2026-12-19, Claude Code `2.1.346`, `2.1.351` and `2.1.353` rejected the draft 2020-12
+meta-schema URI at startup and accepted the same validation rules with the default dialect.
+
 The Codex and Claude adapter behavior was reviewed on 2026-08-04 against the primary sources above
 plus [OpenAI Codex non-interactive mode](https://developers.openai.com/codex/noninteractive/),
 [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference), and

@@ -7,6 +7,13 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [4.0.2] - 2026-12-19
+
+### Fixed
+
+- Claude Code can start reviews again. The review schema now uses the CLI's default dialect
+  and keeps all validation rules for the review result.
+
 ## [4.0.1] - 2026-12-17
 
 ### Changed
@@ -744,7 +751,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Canonical path handling for managed-link migrations on macOS and Windows.
 
-[Unreleased]: https://github.com/ivni/project-foundation/compare/v4.0.1...HEAD
+[Unreleased]: https://github.com/ivni/project-foundation/compare/v4.0.2...HEAD
+[4.0.2]: https://github.com/ivni/project-foundation/compare/v4.0.1...v4.0.2
 [4.0.1]: https://github.com/ivni/project-foundation/compare/v4.0.0...v4.0.1
 [4.0.0]: https://github.com/ivni/project-foundation/compare/v3.13.3...v4.0.0
 [3.13.3]: https://github.com/ivni/project-foundation/compare/v3.13.2...v3.13.3
